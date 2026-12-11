@@ -2,9 +2,15 @@
 import { useState } from 'react'
 import './App.css'
 
+interface Task {
+  id: number
+  name: string
+  completed: boolean
+}
+
 function App() {
   const [task, setTask] = useState("")
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState<Task[]>([])
 
   function addTask() {
     if (task.trim() === "") return
@@ -18,11 +24,11 @@ function App() {
     setTask("")
   }
 
-  function deleteTask(id) {
+  function deleteTask(id: number) {
     setTasks(tasks.filter((t) => t.id !== id))
   }
 
-  function completeTask(id) {
+  function completeTask(id: number) {
     setTasks(tasks.map((t) =>
       t.id === id
         ? { ...t, completed: !t.completed }
